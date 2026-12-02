@@ -1,19 +1,16 @@
-import unittest
-
-from prime import is_prime
-
-
-class TestIsPrime(unittest.TestCase):
-    def test_prime_numbers(self) -> None:
-        for number in (2, 3, 5, 7, 11, 97):
-            with self.subTest(number=number):
-                self.assertTrue(is_prime(number))
-
-    def test_non_prime_numbers(self) -> None:
-        for number in (-5, 0, 1, 4, 9, 100):
-            with self.subTest(number=number):
-                self.assertFalse(is_prime(number))
-
-
-if __name__ == "__main__":
-    unittest.main()
+name: Python Test
+on:
+  pull_request:
+    branches: ["main"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드내려받기
+uses: actions/checkout@v5
+      - name: Python 설치
+uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: test_prime.py 테스트실행
+run: python -m unittest -v test_prime.py
