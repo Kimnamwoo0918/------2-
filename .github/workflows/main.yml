@@ -1,0 +1,19 @@
+import unittest
+
+from prime import is_prime
+
+
+class TestIsPrime(unittest.TestCase):
+def test_prime_numbers(self) -> None:
+for number in (2, 3, 5, 7, 11, 97):
+with self.subTest(number=number):
+                self.assertTrue(is_prime(number))
+
+def test_non_prime_numbers(self) -> None:
+for number in (-5, 0, 1, 4, 9, 100):
+with self.subTest(number=number):
+                self.assertFalse(is_prime(number))
+
+
+if __name__ == "__main__":
+    unittest.main()
