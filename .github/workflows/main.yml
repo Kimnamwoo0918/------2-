@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 코드내려받기
-uses: actions/checkout@v5
+        uses: actions/checkout@v5
       - name: Python 설치
-uses: actions/setup-python@v6
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: test_prime.py 테스트실행
-run: python -m unittest -v test_prime.py
+        run: python -m unittest -v test_prime.py
